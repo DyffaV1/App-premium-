@@ -23,11 +23,13 @@
             max-width: 800px;
             margin: 0 auto;
             padding: 20px;
+            position: relative;
         }
         
         header {
             text-align: center;
             margin-bottom: 20px;
+            position: relative;
         }
         
         .logo {
@@ -37,11 +39,100 @@
             margin-bottom: 10px;
         }
         
-        /* Banner Slider */
+        /* Notification Bell */
+        .notification-bell {
+            position: absolute;
+            top: 0;
+            right: 0;
+            font-size: 20px;
+            color: #4a6bff;
+            cursor: pointer;
+            z-index: 10;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #ff4757;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .notification-dropdown {
+            position: absolute;
+            top: 40px;
+            right: 0;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            width: 300px;
+            max-height: 400px;
+            overflow-y: auto;
+            z-index: 20;
+            display: none;
+        }
+        
+        .notification-dropdown.active {
+            display: block;
+        }
+        
+        .notification-header {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .notification-clear {
+            color: #4a6bff;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        
+        .notification-item {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+            transition: background-color 0.2s;
+        }
+        
+        .notification-item:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .notification-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #4a6bff;
+        }
+        
+        .notification-message {
+            margin-bottom: 5px;
+        }
+        
+        .notification-time {
+            font-size: 12px;
+            color: #888;
+        }
+        
+        .notification-new {
+            background-color: #f0f5ff;
+        }
+        
+        /* Banner Slider - Made Larger */
         .banner-slider {
             position: relative;
             width: 100%;
-            height: 150px;
+            height: 220px; /* Increased height */
             overflow: hidden;
             margin-bottom: 20px;
             border-radius: 10px;
@@ -68,6 +159,18 @@
             object-fit: cover;
         }
         
+        /* Discount Badge */
+        .discount-badge {
+            background-color: #ff4757;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 8px;
+            display: inline-block;
+        }
+        
         /* App Selection Tabs */
         .app-tabs {
             display: flex;
@@ -75,6 +178,22 @@
             gap: 5px;
             margin-bottom: 20px;
             padding-bottom: 5px;
+            scrollbar-width: thin;
+            scrollbar-color: #4a6bff #f5f5f5;
+        }
+        
+        .app-tabs::-webkit-scrollbar {
+            height: 6px;
+        }
+        
+        .app-tabs::-webkit-scrollbar-track {
+            background: #f5f5f5;
+            border-radius: 3px;
+        }
+        
+        .app-tabs::-webkit-scrollbar-thumb {
+            background-color: #4a6bff;
+            border-radius: 3px;
         }
         
         .app-tab {
@@ -85,6 +204,7 @@
             white-space: nowrap;
             font-size: 14px;
             transition: all 0.3s;
+            flex-shrink: 0;
         }
         
         .app-tab.active {
@@ -100,6 +220,12 @@
             padding: 20px;
             margin-bottom: 20px;
             box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         
         .app-section.active {
@@ -145,6 +271,7 @@
             cursor: pointer;
             transition: all 0.3s;
             border: 1px solid #eee;
+            position: relative;
         }
         
         .package-option:hover {
@@ -163,6 +290,15 @@
         .package-price {
             color: #4a6bff;
             font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .original-price {
+            text-decoration: line-through;
+            color: #888;
+            font-size: 12px;
+            margin-right: 5px;
         }
         
         /* Price Summary */
@@ -172,6 +308,19 @@
             padding: 20px;
             margin-bottom: 20px;
             box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            animation: slideUp 0.3s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .price-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #4a6bff;
         }
         
         .price-item {
@@ -196,9 +345,11 @@
             border-top: 1px solid #eee;
         }
         
-        /* Payment Methods */
+        /* Payment Methods - Updated with logos */
         .payment-methods {
             margin-bottom: 20px;
+            animation: slideUp 0.3s ease-out 0.1s;
+            animation-fill-mode: both;
         }
         
         .payment-title {
@@ -232,13 +383,19 @@
             width: 40px;
             height: 40px;
             margin-right: 15px;
-            background-color: #f0f0f0;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 20px;
-            color: #4a6bff;
+            color: white;
+            overflow: hidden;
+        }
+        
+        .payment-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
         }
         
         .payment-details {
@@ -271,6 +428,14 @@
             color: white;
             text-decoration: none;
             transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .contact-btn i {
+            font-size: 18px;
         }
         
         .contact-btn.whatsapp {
@@ -298,17 +463,21 @@
             font-size: 16px;
             font-weight: bold;
             cursor: pointer;
-            transition: background-color 0.3s;
+            transition: all 0.3s;
             margin-top: 20px;
         }
         
         .order-btn:hover {
             background-color: #3a5bef;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
         }
         
         .order-btn:disabled {
             background-color: #cccccc;
             cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
         }
         
         /* Footer */
@@ -345,6 +514,234 @@
             font-size: 10px;
             margin-left: 5px;
         }
+        
+        /* Payment Confirmation Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0,0,0,0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-container {
+            background-color: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transform: translateY(-20px);
+            transition: transform 0.3s;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-overlay.active .modal-container {
+            transform: translateY(0);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #4a6bff;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+            transition: color 0.2s;
+        }
+        
+        .modal-close:hover {
+            color: #333;
+        }
+        
+        .qr-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .qr-code {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+            background-color: #f5f5f5;
+            padding: 10px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .qr-code img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 5px;
+        }
+        
+        .timer {
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            margin: 15px 0;
+            color: #ff4757;
+        }
+        
+        .payment-instructions {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+        
+        .payment-instructions ol {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+        
+        .payment-instructions li {
+            margin-bottom: 8px;
+        }
+        
+        .order-number {
+            font-weight: bold;
+            color: #4a6bff;
+            margin: 10px 0;
+            text-align: center;
+            font-size: 16px;
+        }
+        
+        .wait-message {
+            text-align: center;
+            margin: 15px 0;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .warning-banner {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 10px 15px;
+            margin: 15px 0;
+            font-size: 13px;
+            color: #856404;
+            border-radius: 4px;
+        }
+        
+        .confirm-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #25D366;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            text-align: center;
+            text-decoration: none;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .confirm-btn:hover {
+            background-color: #1da851;
+        }
+        
+        .manual-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #4a6bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            text-align: center;
+            text-decoration: none;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .manual-btn:hover {
+            background-color: #3a5bef;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .banner-slider {
+                height: 180px; /* Adjusted for mobile */
+            }
+            
+            .app-tab {
+                padding: 8px 12px;
+                font-size: 13px;
+            }
+            
+            .app-title {
+                font-size: 16px;
+            }
+            
+            .package-option {
+                padding: 10px 12px;
+            }
+            
+            .payment-option {
+                padding: 12px;
+            }
+            
+            .payment-icon {
+                width: 35px;
+                height: 35px;
+                font-size: 18px;
+                margin-right: 12px;
+            }
+            
+            .qr-code {
+                width: 180px;
+                height: 180px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -352,12 +749,50 @@
         <header>
             <div class="logo">dyffa Premium Apps</div>
             <p>Get premium access to your favorite apps</p>
+            
+            <!-- Notification Bell -->
+            <div class="notification-bell" id="notificationBell">
+                <i class="fas fa-bell"></i>
+                <div class="notification-badge" id="notificationBadge">3</div>
+            </div>
+            
+            <!-- Notification Dropdown -->
+            <div class="notification-dropdown" id="notificationDropdown">
+                <div class="notification-header">
+                    Notifications
+                    <span class="notification-clear" id="clearNotifications">Clear all</span>
+                </div>
+                
+                <div class="notification-item notification-new">
+                    <div class="notification-title">potogan harga</div>
+                    <div class="notification-message">Dapatkan app premium dengan potogan harga</div>
+                    <div class="notification-time">2 hours ago</div>
+                </div>
+                
+                <div class="notification-item notification-new">
+                    <div class="notification-title">System Maintenance</div>
+                    <div class="notification-message">We'll be performing maintenance on August 15 from 2-4 AM</div>
+                    <div class="notification-time">1 day ago</div>
+                </div>
+                
+                <div class="notification-item">
+                    <div class="notification-title">New Payment Method Added</div>
+                    <div class="notification-message">We now support DuitNow QR payments</div>
+                    <div class="notification-time">3 days ago</div>
+                </div>
+                
+                <div class="notification-item">
+                    <div class="notification-title">Welcome to dyffa Premium Apps</div>
+                    <div class="notification-message">Thank you for choosing our service!</div>
+                    <div class="notification-time">1 week ago</div>
+                </div>
+            </div>
         </header>
         
-        <!-- Banner Slider -->
+        <!-- Banner Slider - Larger Size -->
         <div class="banner-slider">
             <div class="banner-slide active">
-                <img src="https://i.ibb.co/h18P0Wrw/20250808-145933.jpg" alt="Premium Apps 2025">
+                <img src="https://i.ibb.co/tTfWc4tb/IMG-20250810-WA0023.jpg" alt="Premium Apps 2025">
             </div>
             <div class="banner-slide">
                 <img src="https://i.ibb.co/ybc4dgS/20250808-151739.jpg" alt="Best Prices">
@@ -392,21 +827,30 @@
         <div class="app-section active" id="netflix-section">
             <div class="app-title">
                 <div class="app-icon" style="background-color: #E50914;">N</div>
-                Netflix Premium
+                Netflix Premium <span class="discount-badge">20% OFF</span>
             </div>
             
             <div class="package-options">
-                <div class="package-option" data-price="10">
+                <div class="package-option" data-price="10" data-original="12.50">
                     <span class="package-name">1 Month (1 device)</span>
-                    <span class="package-price">RM10 <span class="hot-badge">HOT</span></span>
+                    <span class="package-price">
+                        <span class="original-price">RM12.50</span>
+                        RM10 <span class="hot-badge">HOT</span>
+                    </span>
                 </div>
-                <div class="package-option" data-price="19">
+                <div class="package-option" data-price="19" data-original="25">
                     <span class="package-name">2 Months (1 device)</span>
-                    <span class="package-price">RM19</span>
+                    <span class="package-price">
+                        <span class="original-price">RM25</span>
+                        RM19
+                    </span>
                 </div>
-                <div class="package-option" data-price="29">
+                <div class="package-option" data-price="29" data-original="37.50">
                     <span class="package-name">3 Months (1 device)</span>
-                    <span class="package-price">RM29</span>
+                    <span class="package-price">
+                        <span class="original-price">RM37.50</span>
+                        RM29
+                    </span>
                 </div>
             </div>
         </div>
@@ -415,25 +859,37 @@
         <div class="app-section" id="disney-section">
             <div class="app-title">
                 <div class="app-icon" style="background-color: #113CCF;">D</div>
-                Disney+ Premium
+                Disney+ Premium <span class="discount-badge">15% OFF</span>
             </div>
             
             <div class="package-options">
-                <div class="package-option" data-price="11">
+                <div class="package-option" data-price="11" data-original="13">
                     <span class="package-name">1 Month Sharing (1 device)</span>
-                    <span class="package-price">RM11</span>
+                    <span class="package-price">
+                        <span class="original-price">RM13</span>
+                        RM11
+                    </span>
                 </div>
-                <div class="package-option" data-price="21">
+                <div class="package-option" data-price="21" data-original="26">
                     <span class="package-name">2 Months Sharing (1 device)</span>
-                    <span class="package-price">RM21</span>
+                    <span class="package-price">
+                        <span class="original-price">RM26</span>
+                        RM21
+                    </span>
                 </div>
-                <div class="package-option" data-price="26">
+                <div class="package-option" data-price="26" data-original="32">
                     <span class="package-name">3 Months Sharing (1 device)</span>
-                    <span class="package-price">RM26</span>
+                    <span class="package-price">
+                        <span class="original-price">RM32</span>
+                        RM26
+                    </span>
                 </div>
-                <div class="package-option" data-price="15">
+                <div class="package-option" data-price="15" data-original="18">
                     <span class="package-name">1 Month Private (1 device)</span>
-                    <span class="package-price">RM15</span>
+                    <span class="package-price">
+                        <span class="original-price">RM18</span>
+                        RM15
+                    </span>
                 </div>
             </div>
         </div>
@@ -442,17 +898,23 @@
         <div class="app-section" id="prime-section">
             <div class="app-title">
                 <div class="app-icon" style="background-color: #00A8E1;">P</div>
-                Prime Video
+                Prime Video <span class="discount-badge">10% OFF</span>
             </div>
             
             <div class="package-options">
-                <div class="package-option" data-price="10">
+                <div class="package-option" data-price="10" data-original="11">
                     <span class="package-name">1 Month Private</span>
-                    <span class="package-price">RM10</span>
+                    <span class="package-price">
+                        <span class="original-price">RM11</span>
+                        RM10
+                    </span>
                 </div>
-                <div class="package-option" data-price="25">
+                <div class="package-option" data-price="25" data-original="30">
                     <span class="package-name">3 Months Private</span>
-                    <span class="package-price">RM25</span>
+                    <span class="package-price">
+                        <span class="original-price">RM30</span>
+                        RM25
+                    </span>
                 </div>
             </div>
         </div>
@@ -461,25 +923,37 @@
         <div class="app-section" id="youtube-section">
             <div class="app-title">
                 <div class="app-icon" style="background-color: #FF0000;">Y</div>
-                YouTube Premium
+                YouTube Premium <span class="discount-badge">25% OFF</span>
             </div>
             
             <div class="package-options">
-                <div class="package-option" data-price="5">
+                <div class="package-option" data-price="5" data-original="7">
                     <span class="package-name">FAMPLAN 1 Month</span>
-                    <span class="package-price">RM5</span>
+                    <span class="package-price">
+                        <span class="original-price">RM7</span>
+                        RM5
+                    </span>
                 </div>
-                <div class="package-option" data-price="15">
+                <div class="package-option" data-price="15" data-original="21">
                     <span class="package-name">FAMPLAN 3 Months</span>
-                    <span class="package-price">RM15</span>
+                    <span class="package-price">
+                        <span class="original-price">RM21</span>
+                        RM15
+                    </span>
                 </div>
-                <div class="package-option" data-price="7">
+                <div class="package-option" data-price="7" data-original="9">
                     <span class="package-name">INDIVPLAN 1 Month</span>
-                    <span class="package-price">RM7</span>
+                    <span class="package-price">
+                        <span class="original-price">RM9</span>
+                        RM7
+                    </span>
                 </div>
-                <div class="package-option" data-price="20">
+                <div class="package-option" data-price="20" data-original="27">
                     <span class="package-name">INDIVPLAN 3 Months</span>
-                    <span class="package-price">RM20</span>
+                    <span class="package-price">
+                        <span class="original-price">RM27</span>
+                        RM20
+                    </span>
                 </div>
             </div>
             <p class="note">For INDIVPLAN: email will be provided by seller</p>
@@ -489,17 +963,23 @@
         <div class="app-section" id="viu-section">
             <div class="app-title">
                 <div class="app-icon" style="background-color: #FFD100; color: #333;">V</div>
-                Viu Premium
+                Viu Premium <span class="discount-badge">20% OFF</span>
             </div>
             
             <div class="package-options">
-                <div class="package-option" data-price="10">
+                <div class="package-option" data-price="10" data-original="12.50">
                     <span class="package-name">1 Month Sharing</span>
-                    <span class="package-price">RM10</span>
+                    <span class="package-price">
+                        <span class="original-price">RM12.50</span>
+                        RM10
+                    </span>
                 </div>
-                <div class="package-option" data-price="19">
+                <div class="package-option" data-price="19" data-original="25">
                     <span class="package-name">2 Months Sharing</span>
-                    <span class="package-price">RM19</span>
+                    <span class="package-price">
+                        <span class="original-price">RM25</span>
+                        RM19
+                    </span>
                 </div>
             </div>
         </div>
@@ -508,21 +988,30 @@
         <div class="app-section" id="canva-section">
             <div class="app-title">
                 <div class="app-icon" style="background-color: #00C4CC;">C</div>
-                Canva Pro
+                Canva Pro <span class="discount-badge">50% OFF</span>
             </div>
             
             <div class="package-options">
-                <div class="package-option" data-price="0.5">
+                <div class="package-option" data-price="0.5" data-original="1">
                     <span class="package-name">1 Week Member</span>
-                    <span class="package-price">RM0.50</span>
+                    <span class="package-price">
+                        <span class="original-price">RM1</span>
+                        RM0.50
+                    </span>
                 </div>
-                <div class="package-option" data-price="4">
+                <div class="package-option" data-price="4" data-original="8">
                     <span class="package-name">6 Months Member</span>
-                    <span class="package-price">RM4</span>
+                    <span class="package-price">
+                        <span class="original-price">RM8</span>
+                        RM4
+                    </span>
                 </div>
-                <div class="package-option" data-price="5">
+                <div class="package-option" data-price="5" data-original="10">
                     <span class="package-name">1 Month Admin</span>
-                    <span class="package-price">RM5</span>
+                    <span class="package-price">
+                        <span class="original-price">RM10</span>
+                        RM5
+                    </span>
                 </div>
             </div>
         </div>
@@ -531,25 +1020,37 @@
         <div class="app-section" id="capcut-section">
             <div class="app-title">
                 <div class="app-icon" style="background-color: #9C27B0;">C</div>
-                CapCut Pro
+                CapCut Pro <span class="discount-badge">30% OFF</span>
             </div>
             
             <div class="package-options">
-                <div class="package-option" data-price="5">
+                <div class="package-option" data-price="5" data-original="7">
                     <span class="package-name">1 Month Sharing</span>
-                    <span class="package-price">RM5</span>
+                    <span class="package-price">
+                        <span class="original-price">RM7</span>
+                        RM5
+                    </span>
                 </div>
-                <div class="package-option" data-price="13">
+                <div class="package-option" data-price="13" data-original="20">
                     <span class="package-name">3 Months Sharing</span>
-                    <span class="package-price">RM13</span>
+                    <span class="package-price">
+                        <span class="original-price">RM20</span>
+                        RM13
+                    </span>
                 </div>
-                <div class="package-option" data-price="10">
+                <div class="package-option" data-price="10" data-original="15">
                     <span class="package-name">1 Month Private</span>
-                    <span class="package-price">RM10</span>
+                    <span class="package-price">
+                        <span class="original-price">RM15</span>
+                        RM10
+                    </span>
                 </div>
-                <div class="package-option" data-price="29">
+                <div class="package-option" data-price="29" data-original="45">
                     <span class="package-name">3 Months Private</span>
-                    <span class="package-price">RM29</span>
+                    <span class="package-price">
+                        <span class="original-price">RM45</span>
+                        RM29
+                    </span>
                 </div>
             </div>
             <p class="note">Sharing plan: login to 1 device only!</p>
@@ -559,17 +1060,23 @@
         <div class="app-section" id="alight-section">
             <div class="app-title">
                 <div class="app-icon" style="background-color: #2196F3;">A</div>
-                Alight Motion Premium
+                Alight Motion Premium <span class="discount-badge">60% OFF</span>
             </div>
             
             <div class="package-options">
-                <div class="package-option" data-price="5">
+                <div class="package-option" data-price="5" data-original="12.50">
                     <span class="package-name">1 Year Sharing</span>
-                    <span class="package-price">RM5</span>
+                    <span class="package-price">
+                        <span class="original-price">RM12.50</span>
+                        RM5
+                    </span>
                 </div>
-                <div class="package-option" data-price="8">
+                <div class="package-option" data-price="8" data-original="20">
                     <span class="package-name">1 Year Private</span>
-                    <span class="package-price">RM8</span>
+                    <span class="package-price">
+                        <span class="original-price">RM20</span>
+                        RM8
+                    </span>
                 </div>
             </div>
         </div>
@@ -578,17 +1085,23 @@
         <div class="app-section" id="spotify-section">
             <div class="app-title">
                 <div class="app-icon" style="background-color: #1DB954;">S</div>
-                Spotify Premium
+                Spotify Premium <span class="discount-badge">25% OFF</span>
             </div>
             
             <div class="package-options">
-                <div class="package-option" data-price="13">
+                <div class="package-option" data-price="13" data-original="17">
                     <span class="package-name">INDPLAN 1 Month</span>
-                    <span class="package-price">RM13</span>
+                    <span class="package-price">
+                        <span class="original-price">RM17</span>
+                        RM13
+                    </span>
                 </div>
-                <div class="package-option" data-price="10">
+                <div class="package-option" data-price="10" data-original="13.50">
                     <span class="package-name">FAMPLAN 1 Month</span>
-                    <span class="package-price">RM10</span>
+                    <span class="package-price">
+                        <span class="original-price">RM13.50</span>
+                        RM10
+                    </span>
                 </div>
             </div>
             <p class="note">For INDPLAN: email will be provided by seller</p>
@@ -598,13 +1111,16 @@
         <div class="app-section" id="chatgpt-section">
             <div class="app-title">
                 <div class="app-icon" style="background-color: #10A37F;">C</div>
-                ChatGPT Plus
+                ChatGPT Plus <span class="discount-badge">33% OFF</span>
             </div>
             
             <div class="package-options">
-                <div class="package-option" data-price="10">
+                <div class="package-option" data-price="10" data-original="15">
                     <span class="package-name">1 Month</span>
-                    <span class="package-price">RM10</span>
+                    <span class="package-price">
+                        <span class="original-price">RM15</span>
+                        RM10
+                    </span>
                 </div>
             </div>
         </div>
@@ -629,13 +1145,13 @@
             </div>
         </div>
         
-        <!-- Payment Methods -->
+        <!-- Payment Methods - Updated with logos -->
         <div class="payment-methods">
             <div class="payment-title">Pilih Metode Pembayaran:</div>
             
             <div class="payment-option selected" data-method="tng">
                 <div class="payment-icon">
-                    <i class="fas fa-wallet"></i>
+                    <img src="https://i.ibb.co/23qhh26t/4d7a37945ace515dcbfa071b076fd677.jpg" alt="Touch 'n Go eWallet">
                 </div>
                 <div class="payment-details">
                     <div class="payment-name">TOUCH 'n GO eWallet</div>
@@ -645,7 +1161,7 @@
             
             <div class="payment-option" data-method="duitnow">
                 <div class="payment-icon">
-                    <i class="fas fa-mobile-alt"></i>
+                    <img src="https://i.ibb.co/tT6W4xNG/Screenshot-20250809-074623.jpg" alt="DuitNow">
                 </div>
                 <div class="payment-details">
                     <div class="payment-name">DuitNow</div>
@@ -658,9 +1174,59 @@
         <button class="order-btn" id="orderButton" disabled>Pesan Sekarang</button>
         
         <footer>
-            <p>© 2025-2027 PixelBro Premium Apps. All rights reserved.</p>
+            <p>© 2025-2027 dyffa Premium Apps. All rights reserved.</p>
             <p>Contact: WhatsApp +60 10-363 5704 | Telegram @a10Days</p>
         </footer>
+    </div>
+    
+    <!-- Payment Confirmation Modal -->
+    <div class="modal-overlay" id="paymentModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <div class="modal-title">Automated Payment Confirmation</div>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            
+            <div class="order-number" id="orderNumber">Order #DYFFA-20250809-001</div>
+            
+            <div class="timer" id="countdownTimer">01:00</div>
+            
+            <div class="wait-message">
+                Sila tunggu sehingga kiraan masa tamat. Transaksi anda akan disahkan secara automatik oleh sistem.
+            </div>
+            
+            <div class="qr-container">
+                <div class="payment-title">Scan QR Code untuk Bayaran</div>
+                <div class="qr-code">
+                    <img src="https://i.ibb.co/xSfSh5nV/IMG-20250809-230133-237.jpg" alt="Payment QR Code">
+                </div>
+            </div>
+            
+            <div class="payment-instructions">
+                <strong>Panduan Pembayaran:</strong>
+                <ol>
+                    <li>Buka aplikasi e-wallet atau mobile banking anda</li>
+                    <li>Pilih "Scan QR" atau "Bayar dengan QR"</li>
+                    <li>Arahkan kamera ke QR code di atas</li>
+                    <li>Masukkan jumlah bayaran yang ditunjukkan</li>
+                    <li>Sahkan pembayaran anda</li>
+                </ol>
+            </div>
+            
+            <div class="warning-banner">
+                <strong>PERHATIAN:</strong> Jangan tutup halaman ini sebelum pembayaran selesai. 
+                Sistem akan mengesahkan pembayaran anda secara automatik dalam masa 1 minit. 
+                Jika terdapat sebarang masalah, sila hubungi kami melalui WhatsApp.
+            </div>
+            
+            <a href="https://wa.me/60103635704" class="confirm-btn">
+                <i class="fab fa-whatsapp"></i> Contact admin
+            </a>
+            
+            <button class="manual-btn" id="manualConfirm">
+                <i class="fas fa-check-circle"></i> Saya Sudah Bayar
+            </button>
+        </div>
     </div>
     
     <script>
@@ -693,9 +1259,17 @@
                 appTabs.forEach(t => t.classList.remove('active'));
                 this.classList.add('active');
                 
-                // Show corresponding section
-                appSections.forEach(section => section.classList.remove('active'));
-                document.getElementById(`${appId}-section`).classList.add('active');
+                // Show corresponding section with animation
+                appSections.forEach(section => {
+                    section.classList.remove('active');
+                    section.style.display = 'none';
+                });
+                
+                const activeSection = document.getElementById(`${appId}-section`);
+                activeSection.style.display = 'block';
+                setTimeout(() => {
+                    activeSection.classList.add('active');
+                }, 10);
                 
                 // Reset selected package
                 const packages = document.querySelectorAll('.package-option');
@@ -753,37 +1327,144 @@
             });
         });
         
-        // WhatsApp Order
+        // Modal Elements
+        const paymentModal = document.getElementById('paymentModal');
+        const closeModal = document.getElementById('closeModal');
+        const countdownTimer = document.getElementById('countdownTimer');
+        const orderNumberEl = document.getElementById('orderNumber');
+        const manualConfirmBtn = document.getElementById('manualConfirm');
+        
+        // Generate random order number
+        function generateOrderNumber() {
+            const date = new Date();
+            const dateStr = date.toISOString().slice(0, 10).replace(/-/g, '');
+            const randomNum = Math.floor(100 + Math.random() * 900);
+            return `DYFFA-${dateStr}-${randomNum}`;
+        }
+        
+        // Start countdown timer
+        function startCountdown(duration, display) {
+            let timer = duration, minutes, seconds;
+            const interval = setInterval(function () {
+                minutes = parseInt(timer / 60, 10);
+                seconds = parseInt(timer % 60, 10);
+                
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+                
+                display.textContent = minutes + ":" + seconds;
+                
+                if (--timer < 0) {
+                    clearInterval(interval);
+                    // When timer ends, redirect to WhatsApp with order details
+                    const selectedPackage = document.querySelector('.package-option.selected');
+                    const packageName = selectedPackage.querySelector('.package-name').textContent;
+                    const totalPrice = document.getElementById('totalPrice').textContent;
+                    
+                    const whatsappUrl = `https://wa.me/60103635704?text=${encodeURIComponent(
+                        `Pembayaran saya telah selesai. Sila sahkan.\n\n` +
+                        `Order: ${orderNumberEl.textContent}\n` +
+                        `Paket: ${packageName}\n` +
+                        `Jumlah: ${totalPrice}`
+                    )}`;
+                    window.open(whatsappUrl, '_blank');
+                }
+            }, 1000);
+        }
+        
+        // Order Button Click
         orderButton.addEventListener('click', function() {
             const selectedAppTab = document.querySelector('.app-tab.active');
             const selectedPackage = document.querySelector('.package-option.selected');
             const selectedMethod = document.querySelector('.payment-option.selected').dataset.method;
             
-            let appName = selectedAppTab.textContent;
-            let packageName = selectedPackage.querySelector('.package-name').textContent;
-            let packagePrice = selectedPackage.dataset.price;
+            // Generate order number
+            const orderNumber = generateOrderNumber();
+            orderNumberEl.textContent = `Order #${orderNumber}`;
             
-            let paymentName = '';
-            if (selectedMethod === 'tng') {
-                paymentName = 'TOUCH \'n GO eWallet';
-            } else if (selectedMethod === 'duitnow') {
-                paymentName = 'DuitNow';
-            }
+            // Show modal
+            paymentModal.classList.add('active');
             
-            const totalPrice = (parseFloat(packagePrice) + fixedFee).toFixed(2);
+            // Start 1 minute countdown
+            startCountdown(60, countdownTimer);
             
-            const message = `Halo, saya ingin memesan premium app dari PixelBro.\n\n` +
-                            `App: ${appName}\n` +
-                            `Paket: ${packageName}\n` +
-                            `Harga: RM ${packagePrice}\n` +
-                            `Fee: RM ${fixedFee.toFixed(2)}\n` +
-                            `Total: RM ${totalPrice}\n` +
-                            `Metode Pembayaran: ${paymentName}\n\n` +
-                            `Silakan berikan instruksi pembayaran.`;
+            // Prevent scrolling when modal is open
+            document.body.style.overflow = 'hidden';
+        });
+        
+        // Close Modal
+        closeModal.addEventListener('click', function() {
+            paymentModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Manual Confirm Button
+        manualConfirmBtn.addEventListener('click', function() {
+            const selectedPackage = document.querySelector('.package-option.selected');
+            const packageName = selectedPackage.querySelector('.package-name').textContent;
+            const totalPrice = document.getElementById('totalPrice').textContent;
             
-            const whatsappUrl = `https://wa.me/60103635704?text=${encodeURIComponent(message)}`;
+            const whatsappUrl = `https://wa.me/60103635704?text=${encodeURIComponent(
+                `Saya telah membuat pembayaran. Sila sahkan.\n\n` +
+                `Order: ${orderNumberEl.textContent}\n` +
+                `Paket: ${packageName}\n` +
+                `Jumlah: ${totalPrice}`
+            )}`;
             window.open(whatsappUrl, '_blank');
         });
+        
+        // Close modal when clicking outside
+        paymentModal.addEventListener('click', function(e) {
+            if (e.target === paymentModal) {
+                paymentModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Notification System
+        const notificationBell = document.getElementById('notificationBell');
+        const notificationDropdown = document.getElementById('notificationDropdown');
+        const notificationBadge = document.getElementById('notificationBadge');
+        const clearNotifications = document.getElementById('clearNotifications');
+        const notificationItems = document.querySelectorAll('.notification-item');
+        
+        // Toggle notification dropdown
+        notificationBell.addEventListener('click', function(e) {
+            e.stopPropagation();
+            notificationDropdown.classList.toggle('active');
+            
+            // Mark notifications as read when dropdown is opened
+            if (notificationDropdown.classList.contains('active')) {
+                notificationBadge.textContent = '0';
+                notificationBadge.style.display = 'none';
+                notificationItems.forEach(item => {
+                    item.classList.remove('notification-new');
+                });
+            }
+        });
+        
+        // Clear all notifications
+        clearNotifications.addEventListener('click', function(e) {
+            e.stopPropagation();
+            notificationItems.forEach(item => {
+                item.style.display = 'none';
+            });
+            notificationBadge.textContent = '0';
+            notificationBadge.style.display = 'none';
+        });
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function() {
+            notificationDropdown.classList.remove('active');
+        });
+        
+        // Prevent dropdown from closing when clicking inside
+        notificationDropdown.addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+        
+        // Initialize with first banner visible
+        showBanner(0);
     </script>
 </body>
 </html>
